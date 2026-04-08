@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodTech Web Invoice | Simple & Fast Invoice Generator</title>
+    <meta name="description" content="Generate professional PDF invoices quickly for your software services with CodTech Web Invoice.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- jsPDF Library -->
+    <script src="assets.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Floating Decoration -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+
+        <!-- Login Section -->
+        <section id="login-section" class="section fade-in">
+            <div class="content-card login-card">
+                <div class="brand">
+                    <div class="logo-box">
+                        <i data-lucide="file-text" class="logo-icon"></i>
+                    </div>
+                    <h1>CodTech <span>Web Invoice</span></h1>
+                    <p>Enter your credentials to access the invoice generator</p>
+                </div>
+
+                <form id="login-form" class="form-group slide-up">
+                    <div class="input-field">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="mail"></i>
+                            <input type="email" id="email" placeholder="enter email" required>
+                        </div>
+                    </div>
+
+                    <div class="input-field">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i data-lucide="lock"></i>
+                            <input type="password" id="password" placeholder="enter password" required>
+                        </div>
+                    </div>
+
+                    <p id="login-error" class="error-text hidden">Invalid credentials. Please try again.</p>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>Login Now</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Invoice Generator Section (Hidden by default) -->
+        <section id="generator-section" class="section hidden">
+            <div class="content-card generator-card fade-in">
+                <header class="generator-header">
+                    <div class="header-left">
+                        <i data-lucide="receipt" class="header-icon"></i>
+                        <div>
+                            <h2>Invoice Details</h2>
+                            <p>Fill in all sections to match the official CodTech format</p>
+                        </div>
+                    </div>
+                    <button id="logout-btn" class="btn-logout" title="Logout">
+                        <i data-lucide="log-out"></i>
+                    </button>
+                </header>
+
+                <form id="invoice-form" class="invoice-form">
+                    <div class="form-section-title">Bill To Details</div>
+                    <div class="form-grid">
+                        <div class="input-field">
+                            <label for="client_name">Client Name</label>
+                            <input type="text" id="client_name" placeholder="Enter Client Name" required>
+                        </div>
+                        <div class="input-field">
+                            <label for="brand_name">Brand Name</label>
+                            <input type="text" id="brand_name" placeholder="Enter Brand Name" required>
+                        </div>
+                        <div class="input-field full-width">
+                            <label for="project_requirement">Project Requirement</label>
+                            <input type="text" id="project_requirement" placeholder="E.g. FullStack Development" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Payment Info</div>
+                    <div class="form-grid">
+                        <div class="input-field">
+                            <label for="next_total">Project Total Payment (Rs)</label>
+                            <input type="number" id="next_total" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label for="paid_payment">Paid Payment (Rs)</label>
+                            <input type="number" id="paid_payment" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label for="total_due">Total Due (Rs)</label>
+                            <input type="number" id="total_due" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label for="gst_included">GST Status</label>
+                            <select id="gst_included">
+                                <option value="Included">Included</option>
+                                <option value="Not Included">Not Included</option>
+                                <option value="Exempt">Exempt</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Price Breakdown</div>
+                    <div class="form-grid breakdown-grid">
+                        <div class="input-field">
+                            <label>Website Design Cost</label>
+                            <input type="number" id="cost_web" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label>Android App Dev Cost</label>
+                            <input type="number" id="cost_android" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label>iOS App Dev Cost</label>
+                            <input type="number" id="cost_ios" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label>iOS App Store Fees</label>
+                            <input type="number" id="cost_ios_fee" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label>Android Play Store Fees</label>
+                            <input type="number" id="cost_play_fee" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label>Cloud & Hosting Fees</label>
+                            <input type="number" id="cost_cloud" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label>Domain Fees</label>
+                            <input type="number" id="cost_domain" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="input-field">
+                            <label for="invoice_date">Date</label>
+                            <input type="date" id="invoice_date" required>
+                        </div>
+                    </div>
+
+                    <div class="input-field full-width" style="margin-top: 15px;">
+                        <label for="note">Note</label>
+                        <textarea id="note" rows="2" placeholder="Add any special instructions..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="reset-btn" class="btn btn-secondary">
+                            <i data-lucide="rotate-ccw"></i>
+                            <span>Reset</span>
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-generate">
+                            <i data-lucide="download"></i>
+                            <span>Generate Invoice</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Floating Button (Quick Help/Toggle Theme etc. - per requirements) -->
+        <div class="floating-container">
+            <button class="fab" title="Quick Actions">
+                <i data-lucide="plus"></i>
+            </button>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="toast" class="toast hidden">
+            <div class="toast-content">
+                <i data-lucide="check-circle" class="toast-icon icon-success hidden"></i>
+                <i data-lucide="alert-circle" class="toast-icon icon-error hidden"></i>
+                <i data-lucide="log-out" class="toast-icon icon-info hidden"></i>
+                <i data-lucide="rotate-ccw" class="toast-icon icon-reset hidden"></i>
+                <span id="toast-message">Success! Invoice generated.</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
