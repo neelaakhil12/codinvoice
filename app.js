@@ -300,22 +300,26 @@ document.addEventListener('DOMContentLoaded', () => {
             let bottomY = noteY + 45; // Move down for signature block
             
             if (signImg) {
-                // Signature image positioned and scaled larger
-                doc.addImage(signImg, 'PNG', 85, bottomY - 28, 80, 38);
+                // Signature image positioned above the line
+                doc.addImage(signImg, 'PNG', 95, bottomY - 20, 55, 25);
+                
+                // Signature Line
+                doc.setDrawColor(100, 100, 100);
+                doc.line(100, bottomY + 5, 150, bottomY + 5);
                 
                 // Name & Designation
                 doc.setTextColor(0, 0, 0);
                 doc.setFont("helvetica", "normal");
-                doc.setFontSize(15);
-                doc.text("N. Harish", 125, bottomY + 14, null, null, "center");
+                doc.setFontSize(14);
+                doc.text("N. Harish", 125, bottomY + 12, null, null, "center");
                 
-                doc.setFontSize(10);
-                doc.text("Authorized Signatory", 125, bottomY + 19, null, null, "center");
+                doc.setFontSize(9);
+                doc.text("Authorized Signatory", 125, bottomY + 17, null, null, "center");
             }
             
             if (stampImg) {
-                // Stamp scaled significantly larger and shifted slightly left
-                doc.addImage(stampImg, 'PNG', 145, bottomY - 25, 52, 52);
+                // Stamp goes to the far right
+                doc.addImage(stampImg, 'PNG', 155, bottomY - 15, 38, 38);
             }
 
             const name = `Invoice_${new Date().getTime()}.pdf`;
